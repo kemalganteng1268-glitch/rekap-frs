@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Tema tunggal: hitam & hijau, gelap sepanjang waktu (bukan light/dark switcher).
+ * Nilai yang sama didefinisikan di :root dan .dark supaya seluruh komponen
+ * shadcn — yang memakai `dark:` variant — ikut konsisten.
+ */
+:root {
+  --background: #0a0f0d;
+  --foreground: #e6efea;
+  --card: #131a17;
+  --card-foreground: #e6efea;
+  --popover: #131a17;
+  --popover-foreground: #e6efea;
+  --primary: #22c55e;
+  --primary-foreground: #04210f;
+  --secondary: #18211d;
+  --secondary-foreground: #e6efea;
+  --muted: #16211c;
+  --muted-foreground: #8fa69b;
+  --accent: #1a2621;
+  --accent-foreground: #e6efea;
+  --destructive: #e5484d;
+  --border: #1f2a25;
+  --input: #26332d;
+  --ring: #22c55e;
+  --chart-1: #22c55e;
+  --chart-2: #34d399;
+  --chart-3: #4ade80;
+  --chart-4: #16a34a;
+  --chart-5: #0ea5a4;
+  --radius: 0.5rem;
+  --font-sans: var(--font-geist-sans, "Inter"), ui-sans-serif, system-ui, sans-serif;
+  --sidebar: #0d1210;
+  --sidebar-foreground: #e6efea;
+  --sidebar-primary: #22c55e;
+  --sidebar-primary-foreground: #04210f;
+  --sidebar-accent: #1a2621;
+  --sidebar-accent-foreground: #e6efea;
+  --sidebar-border: #1f2a25;
+  --sidebar-ring: #22c55e;
+}
+
+.dark {
+  --background: #0a0f0d;
+  --foreground: #e6efea;
+  --card: #131a17;
+  --card-foreground: #e6efea;
+  --popover: #131a17;
+  --popover-foreground: #e6efea;
+  --primary: #22c55e;
+  --primary-foreground: #04210f;
+  --secondary: #18211d;
+  --secondary-foreground: #e6efea;
+  --muted: #16211c;
+  --muted-foreground: #8fa69b;
+  --accent: #1a2621;
+  --accent-foreground: #e6efea;
+  --destructive: #e5484d;
+  --border: #1f2a25;
+  --input: #26332d;
+  --ring: #22c55e;
+  --chart-1: #22c55e;
+  --chart-2: #34d399;
+  --chart-3: #4ade80;
+  --chart-4: #16a34a;
+  --chart-5: #0ea5a4;
+  --sidebar: #0d1210;
+  --sidebar-foreground: #e6efea;
+  --sidebar-primary: #22c55e;
+  --sidebar-primary-foreground: #04210f;
+  --sidebar-accent: #1a2621;
+  --sidebar-accent-foreground: #e6efea;
+  --sidebar-border: #1f2a25;
+  --sidebar-ring: #22c55e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* next/font memasang --font-geist-sans di elemen body, jadi daftar font
+       didefinisikan ulang di sini agar variabelnya bisa ditemukan. */
+    --font-sans: var(--font-geist-sans, "Inter"), ui-sans-serif, system-ui,
+      sans-serif;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    min-height: 100vh;
+  }
+  /* Angka tabel agar sejajar rapi di semua kolom. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
